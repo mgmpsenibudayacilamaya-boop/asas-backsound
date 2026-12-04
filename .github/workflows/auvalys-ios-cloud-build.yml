@@ -19,10 +19,10 @@ jobs:
       - name: Build iOS app (unsigned)
         run: |
           set -euo pipefail
-          cd Auvalys_iOS_Starter
+          cd AuvalysCloud
           xcodebuild \
-            -project AuvalysIOS.xcodeproj \
-            -scheme AuvalysIOS \
+            -project Auvalys.xcodeproj \
+            -scheme Auvalys \
             -configuration Release \
             -sdk iphoneos \
             -destination 'generic/platform=iOS' \
@@ -32,7 +32,7 @@ jobs:
       - name: Package unsigned IPA
         run: |
           set -euo pipefail
-          APP="$RUNNER_TEMP/AuvalysDerivedData/Build/Products/Release-iphoneos/AuvalysIOS.app"
+          APP="$RUNNER_TEMP/AuvalysDerivedData/Build/Products/Release-iphoneos/Auvalys.app"
           test -d "$APP"
           mkdir -p "$RUNNER_TEMP/ipa/Payload"
           ditto "$APP" "$RUNNER_TEMP/ipa/Payload/Auvalys.app"
