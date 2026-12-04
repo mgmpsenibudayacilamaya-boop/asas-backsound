@@ -9,7 +9,7 @@
   A00000000000000000000003 = {isa = PBXNativeTarget; buildConfigurationList = A00000000000000000000011; buildPhases = (A00000000000000000000020, A00000000000000000000021, A00000000000000000000022,); buildRules = (); dependencies = (); name = Auvalys; productName = Auvalys; productReference = A00000000000000000000007; productType = "com.apple.product-type.application";};
   A00000000000000000000004 = {isa = PBXGroup; children = (A00000000000000000000007,); name = Products; sourceTree = "<group>";};
   A00000000000000000000005 = {isa = PBXGroup; children = (A00000000000000000000008, A00000000000000000000009,); path = Sources; sourceTree = "<group>";};
-  A00000000000000000000006 = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>";};
+  A00000000000000000000006 = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Auvalys/Info.plist; sourceTree = "<group>";};
   A00000000000000000000007 = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Auvalys.app; sourceTree = BUILT_PRODUCTS_DIR;};
   A00000000000000000000008 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuvalysApp.swift; sourceTree = "<group>";};
   A00000000000000000000009 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>";};
@@ -18,8 +18,8 @@
   A00000000000000000000022 = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0;};
   A00000000000000000000030 = {isa = PBXBuildFile; fileRef = A00000000000000000000008;};
   A00000000000000000000031 = {isa = PBXBuildFile; fileRef = A00000000000000000000009;};
-  A00000000000000000000040 = {isa = XCBuildConfiguration; buildSettings = {GENERATE_INFOPLIST_FILE = YES; IPHONEOS_DEPLOYMENT_TARGET = 17.0; PRODUCT_BUNDLE_IDENTIFIER = com.auvalys.music.ios; PRODUCT_NAME = "$(TARGET_NAME)"; SWIFT_VERSION = 5.0; TARGETED_DEVICE_FAMILY = "1";}; name = Debug;};
-  A00000000000000000000041 = {isa = XCBuildConfiguration; buildSettings = {GENERATE_INFOPLIST_FILE = YES; IPHONEOS_DEPLOYMENT_TARGET = 17.0; PRODUCT_BUNDLE_IDENTIFIER = com.auvalys.music.ios; PRODUCT_NAME = "$(TARGET_NAME)"; SWIFT_VERSION = 5.0; TARGETED_DEVICE_FAMILY = "1";}; name = Release;};
+  A00000000000000000000040 = {isa = XCBuildConfiguration; buildSettings = {GENERATE_INFOPLIST_FILE = YES; IPHONEOS_DEPLOYMENT_TARGET = 17.0; PRODUCT_BUNDLE_IDENTIFIER = com.auvalys.music.ios; PRODUCT_NAME = "$(TARGET_NAME)"; SDKROOT = iphoneos; SUPPORTED_PLATFORMS = "iphoneos iphonesimulator"; SUPPORTS_MACCATALYST = NO; SWIFT_VERSION = 5.0; TARGETED_DEVICE_FAMILY = "1";}; name = Debug;};
+  A00000000000000000000041 = {isa = XCBuildConfiguration; buildSettings = {GENERATE_INFOPLIST_FILE = YES; IPHONEOS_DEPLOYMENT_TARGET = 17.0; PRODUCT_BUNDLE_IDENTIFIER = com.auvalys.music.ios; PRODUCT_NAME = "$(TARGET_NAME)"; SDKROOT = iphoneos; SUPPORTED_PLATFORMS = "iphoneos iphonesimulator"; SUPPORTS_MACCATALYST = NO; SWIFT_VERSION = 5.0; TARGETED_DEVICE_FAMILY = "1";}; name = Release;};
   A00000000000000000000010 = {isa = XCConfigurationList; buildConfigurations = (A00000000000000000000040, A00000000000000000000041,); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release;};
   A00000000000000000000011 = {isa = XCConfigurationList; buildConfigurations = (A00000000000000000000040, A00000000000000000000041,); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release;};
  };
