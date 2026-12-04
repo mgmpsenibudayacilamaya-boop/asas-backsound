@@ -8,6 +8,10 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: auvalys-ios-cloud-build
+  cancel-in-progress: false
+
 jobs:
   build-unsigned-ipa:
     runs-on: macos-15
