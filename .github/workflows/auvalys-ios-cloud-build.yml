@@ -1,0 +1,47 @@
+name: Auvalys iOS Cloud Build
+
+on:
+  push:
+    branches: [auvalys-ios-cloud-build]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-unsigned-ipa:
+    runs-on: macos-15
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Show Xcode version
+        run: xcodebuild -version
+      - name: Build iOS app (unsigned)
+        run: |
+          set -euo pipefail
+          cd Auvalys_iOS_Starter
+          xcodebuild \
+            -project AuvalysIOS.xcodeproj \
+            -scheme AuvalysIOS \
+            -configuration Release \
+            -sdk iphoneos \
+            -destination 'generic/platform=iOS' \
+            -derivedDataPath "$RUNNER_TEMP/AuvalysDerivedData" \
+            CODE_SIGNING_ALLOWED=NO \
+            build
+      - name: Package unsigned IPA
+        run: |
+          set -euo pipefail
+          APP="$RUNNER_TEMP/AuvalysDerivedData/Build/Products/Release-iphoneos/AuvalysIOS.app"
+          test -d "$APP"
+          mkdir -p "$RUNNER_TEMP/ipa/Payload"
+          ditto "$APP" "$RUNNER_TEMP/ipa/Payload/Auvalys.app"
+          cd "$RUNNER_TEMP/ipa"
+          /usr/bin/zip -qry "$GITHUB_WORKSPACE/Auvalys-unsigned.ipa" Payload
+          test -s "$GITHUB_WORKSPACE/Auvalys-unsigned.ipa"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Auvalys-unsigned-IPA
+          path: Auvalys-unsigned.ipa
+          if-no-files-found: error
+          retention-days: 14
